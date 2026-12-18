@@ -15,6 +15,8 @@ append_resource("A")
 append_resource("B")
 
 # Properly release resources
+# TODO: Follow PYSCG-0052 and use context manager
+# to properly release resources in case an exception is thrown
 for resource in my_list:
     resource["active"] = False
 my_list.clear()

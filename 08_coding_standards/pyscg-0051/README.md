@@ -43,6 +43,8 @@ if not any(resource["active"] for resource in my_list):
 
 After adding two elements, to the list, the list in this `compliant01.py` code example now contains zero elements because they have been cleared and properly released.
 
+In real life scenarios, the resources might not be released if an exception occurs. To ensure resources are always released, you can use the *context manager*. Context manager has been covered in rule [pyscg-0052: Ensure Cleanup on Exceptions](../../05_exception_handling/pyscg-0052/README.md).
+
 [*compliant01.py:*](compliant01.py)
 
 ```py
@@ -61,6 +63,8 @@ append_resource("A")
 append_resource("B")
 
 # Properly release resources
+# TODO: Follow PYSCG-0052 and use context manager
+# to properly release resources in case an exception is thrown
 for resource in my_list:
     resource["active"] = False
 my_list.clear()
